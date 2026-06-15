@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — ParIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --b900: #073060; --b800: #0A4D8C; --b700: #1260A8; --b600: #2275C4;
+  --b500: #4A95D8; --b400: #80BAE8; --b300: #B8D8F4; --b200: #D8ECFA;
+  --b100: #EBF5FD; --b50: #F4F9FE;
+  --o500: #F26522; --o400: #FF7B3D; --o300: #FFB08A; --o100: #FFF0E8; --o50: #FFF8F4;
+  --sky: linear-gradient(160deg, #F6FAFF 0%, #F3F8FE 20%, #F8FBFF 50%, #FAFCFF 75%, #F5F9FF 100%);
+  --white: #FFFFFF; --glass3: rgba(255,255,255,.9);
+  --ink: #0C1B30; --ink2: #1E3350; --ink3: #3A506B; --muted: #6B84A0; --subtle: #9BB2C8;
+  --line: rgba(10,77,140,.09); --line2: rgba(10,77,140,.15);
+  --green: #16A34A; --grn-bg: #F0FDF4; --grn-bd: #BBF7D0;
+  --red: #E53935; --red-bg: #FEF2F2; --red-bd: #FECACA;
+  --amber: #D97706; --amb-bg: #FFFBEB;
+  --r2: 8px; --r3: 12px; --r4: 16px;
+  --s1: 0 1px 3px rgba(10,77,140,.08), 0 1px 2px rgba(10,77,140,.04);
+  --s2: 0 4px 12px rgba(10,77,140,.10);
+  --s3: 0 12px 32px -6px rgba(10,77,140,.18);
+  --display: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+
+/* Top nav */
+.p-nav{position:sticky;top:0;z-index:100;padding:0 48px;height:68px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.p-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.p-logo-text{display:flex;align-items:baseline;font-family:var(--display);font-size:26px;letter-spacing:-.02em;line-height:1}
+.p-logo-par{color:var(--b800);font-weight:600}
+.p-logo-iq{color:var(--o500);font-style:italic;font-weight:500}
+.p-nav-links{display:flex;gap:4px;list-style:none}
+.p-nav-links a{font-size:13.5px;font-weight:500;color:var(--ink3);padding:8px 16px;border-radius:8px;text-decoration:none;transition:all .15s}
+.p-nav-links a:hover{color:var(--b800);background:var(--b50)}
+.p-nav-links a.active{color:var(--b800);background:var(--b100);font-weight:600}
+.p-nav-cta{display:flex;gap:8px;align-items:center}
+.btn-nav{padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-nav-ghost{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
+.btn-nav-ghost:hover{border-color:var(--b500);color:var(--b800)}
+.btn-nav-primary{background:var(--o500);color:#fff;box-shadow:0 2px 6px rgba(242,101,34,.3)}
+.btn-nav-primary:hover{background:var(--o400);transform:translateY(-1px)}
+
+/* Hero */
+.p-hero{max-width:1100px;margin:0 auto;padding:80px 48px 60px;text-align:center}
+.p-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--o500);background:var(--white);border:1px solid var(--line2);padding:6px 14px;border-radius:100px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;box-shadow:var(--s1)}
+.p-h1{font-family:var(--display);font-size:clamp(48px,7vw,76px);font-weight:500;letter-spacing:-.03em;line-height:1.0;color:var(--ink);margin-bottom:24px}
+.p-h1 em{font-style:italic;color:var(--b800)}
+.p-h1 .accent{color:var(--o500);font-style:italic}
+.p-sub{font-size:18px;color:var(--ink3);line-height:1.6;max-width:680px;margin:0 auto 16px}
+.p-sub strong{color:var(--ink);font-weight:700}
+
+/* Module section */
+.module{max-width:1200px;margin:0 auto;padding:80px 48px;border-top:1px solid var(--line)}
+.module-label{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--o500);text-transform:uppercase;margin-bottom:18px}
+.module-label::before{content:'';width:24px;height:2px;background:var(--o500);border-radius:1px}
+.module-h{font-family:var(--display);font-size:clamp(36px,5vw,52px);font-weight:500;line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin-bottom:18px;max-width:780px}
+.module-h em{font-style:italic;color:var(--b800)}
+.module-p{font-size:16px;color:var(--ink3);line-height:1.65;max-width:620px;margin-bottom:48px}
+.module-p strong{color:var(--ink);font-weight:600}
+
+/* Split layout for AI features */
+.split-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.split-grid.rev{grid-template-columns:1.1fr 1fr}
+
+/* Feature card */
+.f-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:32px;box-shadow:var(--s2);transition:all .25s}
+.f-card:hover{box-shadow:var(--s3);transform:translateY(-2px)}
+.f-icon{width:50px;height:50px;border-radius:var(--r3);background:var(--b100);border:1px solid var(--b300);display:flex;align-items:center;justify-content:center;color:var(--b700);margin-bottom:18px}
+.f-icon.orange{background:var(--o100);border-color:var(--o300);color:var(--o500)}
+.f-h{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--ink);margin-bottom:10px;line-height:1.2}
+.f-h em{font-style:italic;color:var(--o500)}
+.f-p{font-size:14px;color:var(--ink3);line-height:1.65;margin-bottom:18px}
+.f-list{display:flex;flex-direction:column;gap:9px;padding:18px 20px;background:var(--b50);border:1px solid var(--line);border-radius:var(--r2)}
+.f-list-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink2);line-height:1.5}
+.f-list-item svg{color:var(--b600);flex-shrink:0;margin-top:2px}
+.f-list-item strong{color:var(--ink);font-weight:600}
+
+/* Visual demo card */
+.demo-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:28px;box-shadow:var(--s3);position:relative}
+.demo-card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:3px;background:linear-gradient(90deg,var(--b500),var(--o500));border-radius:0 0 3px 3px}
+.demo-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.demo-title{font-family:var(--display);font-size:18px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.demo-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.demo-row{padding:14px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.demo-row:last-child{border-bottom:none}
+.demo-row-l{flex:1;min-width:0}
+.demo-row-name{font-family:var(--display);font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+.demo-row-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.demo-score{display:flex;align-items:center;gap:10px}
+.demo-score-bar{width:64px;height:6px;background:var(--b100);border-radius:3px;overflow:hidden}
+.demo-score-fill{height:100%;border-radius:3px}
+.demo-score-v{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);min-width:38px;text-align:right}
+.demo-pill{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase}
+.pill-top{background:var(--grn-bg);color:var(--green);border:1px solid var(--grn-bd)}
+.pill-good{background:var(--b100);color:var(--b700);border:1px solid var(--b300)}
+.pill-fair{background:var(--amb-bg);color:var(--amber);border:1px solid #FDE68A}
+
+/* Question demo */
+.q-row{padding:14px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px;align-items:flex-start}
+.q-row:last-child{border-bottom:none}
+.q-num{width:24px;height:24px;border-radius:50%;background:var(--o100);color:var(--o500);border:1px solid var(--o300);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0}
+.q-text{flex:1;font-size:13px;color:var(--ink2);line-height:1.55}
+.q-text em{font-style:italic;color:var(--b800);font-family:var(--display);font-weight:500}
+
+/* Stack of 6 modules grid */
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.mod-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:28px 24px;box-shadow:var(--s1);transition:all .2s;position:relative;overflow:hidden}
+.mod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent;transition:background .25s}
+.mod-card:hover{transform:translateY(-3px);box-shadow:var(--s3);border-color:var(--b300)}
+.mod-card:hover::before{background:linear-gradient(90deg,var(--b600),var(--o500))}
+.mod-icon{width:42px;height:42px;border-radius:var(--r2);background:var(--b100);border:1px solid var(--b300);display:flex;align-items:center;justify-content:center;color:var(--b700);margin-bottom:16px}
+.mod-h{font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin-bottom:8px;line-height:1.2}
+.mod-h em{font-style:italic;color:var(--o500)}
+.mod-p{font-size:13px;color:var(--ink3);line-height:1.6}
+
+/* Final CTA */
+.p-cta{max-width:800px;margin:60px auto 80px;padding:0 48px;text-align:center}
+.p-cta-card{background:linear-gradient(135deg,var(--b800),var(--b700));border-radius:24px;padding:56px 48px;color:#fff;box-shadow:0 20px 60px -10px rgba(10,77,140,.4);position:relative;overflow:hidden}
+.p-cta-card::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,101,34,.4),transparent 70%)}
+.p-cta-h{font-family:var(--display);font-size:44px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin-bottom:14px;position:relative}
+.p-cta-h em{font-style:italic;color:var(--o400)}
+.p-cta-p{font-size:16px;line-height:1.55;opacity:.85;margin-bottom:28px;position:relative}
+.p-cta-btns{display:flex;justify-content:center;gap:12px;position:relative}
+.btn-cta-w{background:#fff;color:var(--b800);border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.btn-cta-w:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-cta-orange{background:var(--o500);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.btn-cta-orange:hover{background:var(--o400);transform:translateY(-2px)}
+
+/* Footer */
+.p-footer{padding:48px;text-align:center;border-top:1px solid var(--line);background:var(--white)}
+.p-footer-row{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+@media (max-width: 900px){
+  .p-nav{padding:0 20px}
+  .p-nav-links{display:none}
+  .p-hero,.module{padding-left:20px;padding-right:20px}
+  .split-grid,.split-grid.rev{grid-template-columns:1fr;gap:32px}
+  .mod-grid{grid-template-columns:1fr;gap:12px}
+  .p-cta{padding:0 20px}
+  .p-cta-card{padding:36px 28px}
+  .p-cta-h{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="p-nav">
+  <a class="p-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="11" fill="url(#pg34)"/><path d="M14 12L14 38M14 12L26 12Q34 12 34 20Q34 28 26 28L14 28" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="40" cy="11" r="4.5" fill="#F26522"/><circle cx="40" cy="11" r="7" fill="#F26522" opacity=".25"/><defs><linearGradient id="pg34" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0A4D8C"/><stop offset="1" stop-color="#1260A8"/></linearGradient></defs></svg>
+    <div class="p-logo-text"><span class="p-logo-par">Par</span><span class="p-logo-iq">IQ</span></div>
+  </a>
+  <ul class="p-nav-links">
+    <li><a href="pariq_product.html" class="active">Product</a></li>
+    <li><a href="pariq_compliance.html">Compliance</a></li>
+    <li><a href="pariq_pricing.html">Pricing</a></li>
+  </ul>
+  <div class="p-nav-cta">
+    <a class="btn-nav btn-nav-ghost" href="pariq_signin.html">Sign in</a>
+    <a class="btn-nav btn-nav-primary" href="pariq_signin.html">Get started →</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="p-hero">
+  <div class="p-badge">★ ParIQ Product Suite</div>
+  <h1 class="p-h1">One <em>platform.</em><br>Every hiring <span class="accent">workflow.</span></h1>
+  <p class="p-sub"><strong>Ollama-powered AI</strong> runs every screen — from resume parsing and candidate ranking to interview question generation. Built for talent teams who want to spend less time on admin and more time with great candidates.</p>
+</section>
+
+<!-- AI Ranking Module -->
+<section class="module">
+  <div class="module-label">01 / Ollama AI Ranking</div>
+  <h2 class="module-h">Rank candidates against the role — <em>automatically.</em></h2>
+  <p class="module-p">When a recruiter uploads resumes or imports them from a job board, Ollama parses each one against the job description and ranks them using <strong>skills match, experience fit, and location relevance</strong>. No 500-CV theatre. Just real, transparent scoring.</p>
+  <div class="split-grid">
+    <div class="f-card">
+      <div class="f-icon orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M8 14l3-4 3 2 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="f-h">How <em>ranking works</em></div>
+      <p class="f-p">Three signals combine into a clear, defensible match score. Recruiters see <em>why</em> — not just a number — so every conversation with a hiring manager is grounded.</p>
+      <div class="f-list">
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Skills &amp; keywords</strong> — extracted from JD vs CV, weighted</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Experience fit</strong> — years, seniority, industry</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Location</strong> — current city, willingness to relocate</div></div>
+      </div>
+    </div>
+    <div class="demo-card">
+      <div class="demo-hdr">
+        <div>
+          <div class="demo-title">Backend Engineer (Go) · PUN</div>
+          <div class="demo-meta">142 RESUMES · OLLAMA SCORED</div>
+        </div>
+        <span class="demo-pill pill-top">Top match</span>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name">Neha Gupta</div>
+          <div class="demo-row-meta">PUN · 7y · GO, K8S, POSTGRES</div>
+        </div>
+        <div class="demo-score">
+          <div class="demo-score-bar"><div class="demo-score-fill" style="width:94%;background:var(--green)"></div></div>
+          <span class="demo-score-v">94%</span>
+        </div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name">Rohan Iyer</div>
+          <div class="demo-row-meta">BLR · 4y · GO, FINTECH</div>
+        </div>
+        <div class="demo-score">
+          <div class="demo-score-bar"><div class="demo-score-fill" style="width:82%;background:var(--green)"></div></div>
+          <span class="demo-score-v">82%</span>
+        </div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name">Karan Mehta</div>
+          <div class="demo-row-meta">MUM · 5y · GO, MICROSERVICES</div>
+        </div>
+        <div class="demo-score">
+          <div class="demo-score-bar"><div class="demo-score-fill" style="width:74%;background:var(--b500)"></div></div>
+          <span class="demo-score-v">74%</span>
+        </div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name">Anjali Singh</div>
+          <div class="demo-row-meta">HYD · 3y · GO, REDIS</div>
+        </div>
+        <div class="demo-score">
+          <div class="demo-score-bar"><div class="demo-score-fill" style="width:61%;background:var(--amber)"></div></div>
+          <span class="demo-score-v">61%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resume Parsing Module -->
+<section class="module">
+  <div class="module-label">02 / Resume Parsing</div>
+  <h2 class="module-h">Upload resumes. <em>Or pipe them in.</em></h2>
+  <p class="module-p">Ollama parses PDFs, DOCX, and scanned images into structured candidate records. <strong>Bulk upload from your desktop</strong>, or connect a job-seeker API (Naukri, LinkedIn, indeed.com) and have applicants flow in automatically — already parsed, deduplicated, and ranked.</p>
+  <div class="split-grid rev">
+    <div class="demo-card">
+      <div class="demo-hdr">
+        <div>
+          <div class="demo-title">Upload &amp; parse</div>
+          <div class="demo-meta">RESUMES PROCESSED · LAST 24H</div>
+        </div>
+      </div>
+      <div style="padding:24px;background:var(--b50);border:1.5px dashed var(--b300);border-radius:var(--r2);text-align:center;margin-bottom:16px">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:8px"><path d="M18 4v22M10 12l8-8 8 8M6 28h24" stroke="#1260A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px">Drop resumes here</div>
+        <div style="font-size:12px;color:var(--muted)">or paste API endpoint · PDF, DOCX, images</div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name" style="font-size:14px">resume_priya_sharma.pdf</div>
+          <div class="demo-row-meta">PARSED · 18 FIELDS EXTRACTED</div>
+        </div>
+        <span class="demo-pill pill-top">✓ Done</span>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name" style="font-size:14px">neha_gupta_cv.docx</div>
+          <div class="demo-row-meta">PARSED · RANKED 94%</div>
+        </div>
+        <span class="demo-pill pill-top">✓ Done</span>
+      </div>
+      <div class="demo-row">
+        <div class="demo-row-l">
+          <div class="demo-row-name" style="font-size:14px">aiko_tanaka_portfolio.pdf</div>
+          <div class="demo-row-meta">PARSING · 67%</div>
+        </div>
+        <span class="demo-pill pill-good">Processing</span>
+      </div>
+    </div>
+    <div class="f-card">
+      <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div class="f-h">What Ollama <em>extracts</em></div>
+      <p class="f-p">Every resume becomes a structured record — searchable, comparable, and ready for ranking. No more keyword-matching guesswork.</p>
+      <div class="f-list">
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Contact &amp; identity</strong> — name, email, phone, location</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Work history</strong> — companies, titles, dates, responsibilities</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Skills inventory</strong> — technical, soft, certifications</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Education</strong> — degrees, institutions, year</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Salary &amp; notice</strong> — current CTC, expected, notice period</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Questionnaire Module -->
+<section class="module">
+  <div class="module-label">03 / AI Question Generator</div>
+  <h2 class="module-h">Walk into every interview <em>prepared.</em></h2>
+  <p class="module-p">For every open role, Ollama generates a <strong>baseline question bank</strong> the moment the JD is published. When a recruiter opens a candidate's resume, Ollama drafts <strong>5–6 tailored questions</strong> using that candidate's resume + the JD together — surfacing gaps, strengths, and signals worth probing.</p>
+  <div class="split-grid">
+    <div class="f-card">
+      <div class="f-icon orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9 9a3 3 0 116 0c0 1.5-1.5 2-2.5 2.5S11 13 11 14M11 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div class="f-h">Two layers of <em>preparation</em></div>
+      <p class="f-p">Generic role-level questions ensure consistency. Candidate-specific questions unlock real signal in the conversation.</p>
+      <div class="f-list">
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Per Job ID</strong> — a baseline question bank covering role-critical competencies, available the moment JD is published</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Per candidate</strong> — 5–6 unique questions tailored to <em>this</em> resume's gaps, strengths, and career arc</div></div>
+        <div class="f-list-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>One click to regenerate</strong> — recruiters can ask for a different angle if the first set doesn't fit</div></div>
+      </div>
+    </div>
+    <div class="demo-card">
+      <div class="demo-hdr">
+        <div>
+          <div class="demo-title">Tailored for Neha Gupta</div>
+          <div class="demo-meta">BACKEND (GO) · 94% MATCH</div>
+        </div>
+        <span class="demo-pill pill-top">AI-generated</span>
+      </div>
+      <div class="q-row">
+        <div class="q-num">1</div>
+        <div class="q-text">Your resume shows a transition from Java to Go at <em>CRED</em> in 2023. Walk us through that decision and the production rollout strategy you used.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-num">2</div>
+        <div class="q-text">The JD calls for <em>K8s</em> expertise. Your experience lists Docker but no Kubernetes — how do you bridge that gap, and when did you last deploy to a K8s cluster?</div>
+      </div>
+      <div class="q-row">
+        <div class="q-num">3</div>
+        <div class="q-text">You led a 4-engineer team at your last role. Describe how you handled a P0 production incident that required cross-team coordination.</div>
+      </div>
+      <div class="q-row">
+        <div class="q-num">4</div>
+        <div class="q-text">Pune-based; this role is remote-first. What's your current setup and how do you stay aligned with a distributed team?</div>
+      </div>
+      <div class="q-row">
+        <div class="q-num">5</div>
+        <div class="q-text">Your fintech background is strong. What concerns or curiosities do you have about moving into a B2B SaaS environment?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- All modules grid -->
+<section class="module">
+  <div class="module-label">The full suite</div>
+  <h2 class="module-h">Six modules. <em>One platform.</em></h2>
+  <p class="module-p">From requirements creation to signed offer — every screen a recruiter or hiring manager opens, built right. No bloat. Just the tools that move roles forward.</p>
+
+  <div class="mod-grid">
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 8l7-7 7 7M5 7v11h10V7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div class="mod-h">Today — <em>triage</em></div>
+      <p class="mod-p">AI-ranked priority queue every morning. Urgent items surface automatically. No missed follow-ups, no cold offers.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="mod-h">Requirements <em>builder</em></div>
+      <p class="mod-p">Managers create JDs, set hiring panels, assign to recruiters. ParIQ generates an interview question bank automatically.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 18c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="mod-h">Candidate <em>profiles</em></div>
+      <p class="mod-p">Unified profile per candidate — parsed resume, AI score, interview prep, full timeline, audit log.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="13" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 3v3M14 3v3M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div class="mod-h">Smart <em>scheduler</em></div>
+      <p class="mod-p">Calendar-synced interviews with panel management and timezone awareness. One click to schedule, reschedule, or cancel.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 15l5-5 3 3 4-5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="mod-h"><em>Offer</em> tracking</div>
+      <p class="mod-p">Every offer — sent, negotiating, accepted, declined. Auto-alerts before offers go cold. Approval workflows built in.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 10l2.5 2.5L13 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="mod-h"><em>Reports</em> &amp; insights</div>
+      <p class="mod-p">Funnel analysis, source ROI, recruiter performance, DEI. Live dashboards shareable with leadership — no exports.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="p-cta">
+  <div class="p-cta-card">
+    <h2 class="p-cta-h">Ready to see ParIQ <em>in action?</em></h2>
+    <p class="p-cta-p">A 30-minute walkthrough with our team. No commitment, no sales theatre — just a real look at how Ollama-powered hiring works.</p>
+    <div class="p-cta-btns">
+      <a class="btn-cta-w" href="pariq_signin.html">Open the demo dashboard →</a>
+      <a class="btn-cta-orange" href="#">Book a walkthrough</a>
+    </div>
+  </div>
+</section>
+
+<footer class="p-footer">
+  <div class="p-footer-row">© 2026 ParIQ · Built with Ollama · DPDP-compliant by architecture</div>
+</footer>
+
+</body>
+</html>

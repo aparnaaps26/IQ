@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — ParIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --b900:#073060;--b800:#0A4D8C;--b700:#1260A8;--b600:#2275C4;--b500:#4A95D8;--b400:#80BAE8;--b300:#B8D8F4;--b200:#D8ECFA;--b100:#EBF5FD;--b50:#F4F9FE;
+  --o500:#F26522;--o400:#FF7B3D;--o300:#FFB08A;--o100:#FFF0E8;--o50:#FFF8F4;
+  --sky:linear-gradient(160deg,#F6FAFF 0%,#F3F8FE 20%,#F8FBFF 50%,#FAFCFF 75%,#F5F9FF 100%);
+  --white:#FFFFFF;--ink:#0C1B30;--ink2:#1E3350;--ink3:#3A506B;--muted:#6B84A0;--subtle:#9BB2C8;
+  --green:#16A34A;--line:rgba(10,77,140,.09);--line2:rgba(10,77,140,.15);
+  --r2:8px;--r3:12px;--r4:16px;
+  --s1:0 1px 3px rgba(10,77,140,.08),0 1px 2px rgba(10,77,140,.04);
+  --s2:0 4px 12px rgba(10,77,140,.10);
+  --s3:0 12px 32px -6px rgba(10,77,140,.18);
+  --display:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+
+.p-nav{position:sticky;top:0;z-index:100;padding:0 48px;height:68px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.p-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.p-logo-text{display:flex;align-items:baseline;font-family:var(--display);font-size:26px;letter-spacing:-.02em;line-height:1}
+.p-logo-par{color:var(--b800);font-weight:600}.p-logo-iq{color:var(--o500);font-style:italic;font-weight:500}
+.p-nav-links{display:flex;gap:4px;list-style:none}
+.p-nav-links a{font-size:13.5px;font-weight:500;color:var(--ink3);padding:8px 16px;border-radius:8px;text-decoration:none;transition:all .15s}
+.p-nav-links a:hover{color:var(--b800);background:var(--b50)}
+.p-nav-links a.active{color:var(--b800);background:var(--b100);font-weight:600}
+.p-nav-cta{display:flex;gap:8px;align-items:center}
+.btn-nav{padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;text-decoration:none}
+.btn-nav-ghost{background:transparent;color:var(--ink2);border:1px solid var(--line2)}
+.btn-nav-ghost:hover{border-color:var(--b500);color:var(--b800)}
+.btn-nav-primary{background:var(--o500);color:#fff;box-shadow:0 2px 6px rgba(242,101,34,.3)}
+.btn-nav-primary:hover{background:var(--o400);transform:translateY(-1px)}
+
+/* Hero */
+.pr-hero{max-width:1000px;margin:0 auto;padding:80px 48px 40px;text-align:center}
+.pr-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--o500);background:var(--white);border:1px solid var(--line2);padding:6px 14px;border-radius:100px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;box-shadow:var(--s1)}
+.pr-h1{font-family:var(--display);font-size:clamp(48px,7vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1.0;color:var(--ink);margin-bottom:20px}
+.pr-h1 em{font-style:italic;color:var(--b800)}.pr-h1 .accent{color:var(--o500);font-style:italic}
+.pr-sub{font-size:18px;color:var(--ink3);line-height:1.6;max-width:660px;margin:0 auto}
+
+/* Billing toggle */
+.toggle-row{display:flex;justify-content:center;align-items:center;gap:16px;margin:36px 0}
+.toggle-wrap{background:var(--white);border:1px solid var(--line2);border-radius:100px;padding:4px;display:inline-flex;box-shadow:var(--s1)}
+.toggle-btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 18px;border-radius:100px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.toggle-btn.active{background:var(--b800);color:#fff}
+.toggle-save{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;color:var(--green);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#F0FDF4;border:1px solid #BBF7D0;padding:5px 10px;border-radius:100px}
+
+/* Pricing tier cards */
+.tiers{max-width:1200px;margin:0 auto;padding:0 48px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tier{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:36px 32px;box-shadow:var(--s1);transition:all .25s;position:relative;display:flex;flex-direction:column}
+.tier:hover{transform:translateY(-4px);box-shadow:var(--s3)}
+.tier.featured{border:2px solid var(--o500);box-shadow:var(--s3);transform:scale(1.02)}
+.tier.featured:hover{transform:translateY(-4px) scale(1.02)}
+.tier-popular{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--o500);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;padding:6px 14px;border-radius:100px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 12px rgba(242,101,34,.4)}
+.tier-name{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin-bottom:8px}
+.tier-name em{font-style:italic;color:var(--o500)}
+.tier-desc{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5;min-height:38px}
+.tier-price-row{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.tier-price{font-family:var(--display);font-size:48px;font-weight:500;color:var(--ink);letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:4px}
+.tier-price .currency{font-size:24px;color:var(--muted);font-family:var(--sans);font-weight:600}
+.tier-price .period{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:500;margin-left:4px}
+.tier-price-note{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:8px;font-weight:600}
+.tier-cta{margin-bottom:28px;padding:14px 18px;border-radius:10px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .15s;width:100%;text-align:center;text-decoration:none;display:block}
+.tier-cta-blue{background:var(--b800);color:#fff;box-shadow:0 2px 6px rgba(10,77,140,.25)}
+.tier-cta-blue:hover{background:var(--b700);transform:translateY(-1px)}
+.tier-cta-orange{background:var(--o500);color:#fff;box-shadow:0 4px 12px rgba(242,101,34,.35)}
+.tier-cta-orange:hover{background:var(--o400);transform:translateY(-1px);box-shadow:0 6px 18px rgba(242,101,34,.45)}
+.tier-cta-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.tier-cta-ghost:hover{border-color:var(--b500);color:var(--b800)}
+.tier-includes{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.tier-feature{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:13px;color:var(--ink2);line-height:1.5}
+.tier-feature svg{color:var(--green);flex-shrink:0;margin-top:2px}
+.tier-feature strong{color:var(--ink);font-weight:600}
+.tier-feature.muted{color:var(--muted)}
+.tier-feature.muted svg{color:var(--subtle)}
+
+/* Comparison table */
+.compare{max-width:1200px;margin:60px auto;padding:0 48px}
+.compare-h{font-family:var(--display);font-size:36px;font-weight:500;letter-spacing:-.025em;color:var(--ink);margin-bottom:14px;text-align:center}
+.compare-h em{font-style:italic;color:var(--b800)}
+.compare-p{font-size:15px;color:var(--ink3);line-height:1.6;text-align:center;margin-bottom:36px;max-width:580px;margin-left:auto;margin-right:auto}
+.compare-table{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);overflow:hidden;box-shadow:var(--s2)}
+.compare-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.compare-tbl th{text-align:left;padding:18px 22px;background:var(--b50);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.compare-tbl th.tier-col{text-align:center}
+.compare-tbl th.featured-col{background:var(--o100);color:var(--o500)}
+.compare-tbl td{padding:14px 22px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.compare-tbl td:first-child{font-weight:600;color:var(--ink)}
+.compare-tbl td.tier-col{text-align:center}
+.compare-tbl td.featured-col{background:rgba(255,240,232,.4)}
+.compare-tbl tr:last-child td{border-bottom:none}
+.compare-tbl .cat-row td{background:var(--b50);font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--b700);letter-spacing:.1em;text-transform:uppercase;padding:12px 22px}
+.tick{color:var(--green);display:inline-block}
+.dash{color:var(--subtle);display:inline-block}
+
+/* FAQ */
+.faq{max-width:900px;margin:80px auto 60px;padding:0 48px}
+.faq-h{font-family:var(--display);font-size:36px;font-weight:500;letter-spacing:-.025em;color:var(--ink);text-align:center;margin-bottom:36px}
+.faq-h em{font-style:italic;color:var(--b800)}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r3);padding:24px 28px;cursor:pointer;box-shadow:var(--s1);transition:all .2s}
+.faq-item:hover{border-color:var(--b300);box-shadow:var(--s2)}
+.faq-q{font-family:var(--display);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.faq-a{font-size:13.5px;color:var(--ink3);line-height:1.6}
+.faq-a strong{color:var(--ink);font-weight:600}
+
+/* CTA */
+.pr-cta{max-width:800px;margin:60px auto 80px;padding:0 48px;text-align:center}
+.pr-cta-card{background:linear-gradient(135deg,var(--b800),var(--b700));border-radius:24px;padding:56px 48px;color:#fff;box-shadow:0 20px 60px -10px rgba(10,77,140,.4);position:relative;overflow:hidden}
+.pr-cta-card::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,101,34,.4),transparent 70%)}
+.pr-cta-h{font-family:var(--display);font-size:42px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin-bottom:14px;position:relative}
+.pr-cta-h em{font-style:italic;color:var(--o400)}
+.pr-cta-p{font-size:16px;line-height:1.55;opacity:.85;margin-bottom:28px;position:relative}
+.pr-cta-btns{display:flex;justify-content:center;gap:12px;position:relative}
+.btn-cta-w{background:#fff;color:var(--b800);border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .15s}
+.btn-cta-w:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+
+.p-footer{padding:48px;text-align:center;border-top:1px solid var(--line);background:var(--white)}
+.p-footer-row{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+@media (max-width:900px){
+  .p-nav{padding:0 20px}.p-nav-links{display:none}
+  .pr-hero,.tiers,.compare,.faq,.pr-cta{padding-left:20px;padding-right:20px}
+  .tiers{grid-template-columns:1fr;gap:14px;padding-top:14px}
+  .tier.featured{transform:none}.tier.featured:hover{transform:translateY(-4px)}
+  .compare-table{overflow-x:auto;display:block}.compare-tbl{min-width:700px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="p-nav">
+  <a class="p-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="11" fill="url(#pg34)"/><path d="M14 12L14 38M14 12L26 12Q34 12 34 20Q34 28 26 28L14 28" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="40" cy="11" r="4.5" fill="#F26522"/><circle cx="40" cy="11" r="7" fill="#F26522" opacity=".25"/><defs><linearGradient id="pg34" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0A4D8C"/><stop offset="1" stop-color="#1260A8"/></linearGradient></defs></svg>
+    <div class="p-logo-text"><span class="p-logo-par">Par</span><span class="p-logo-iq">IQ</span></div>
+  </a>
+  <ul class="p-nav-links">
+    <li><a href="pariq_product.html">Product</a></li>
+    <li><a href="pariq_compliance.html">Compliance</a></li>
+    <li><a href="pariq_pricing.html" class="active">Pricing</a></li>
+  </ul>
+  <div class="p-nav-cta">
+    <a class="btn-nav btn-nav-ghost" href="pariq_signin.html">Sign in</a>
+    <a class="btn-nav btn-nav-primary" href="pariq_signin.html">Get started →</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="pr-hero">
+  <div class="pr-badge">★ TRANSPARENT PRICING</div>
+  <h1 class="pr-h1">Pick a plan. <em>Hire smarter.</em></h1>
+  <p class="pr-sub">Every tier includes the full ParIQ product. The difference is volume, integrations, and support — not features held hostage behind upgrades.</p>
+</section>
+
+<!-- Toggle -->
+<div class="toggle-row">
+  <div class="toggle-wrap">
+    <button class="toggle-btn">Monthly</button>
+    <button class="toggle-btn active">Annual</button>
+  </div>
+  <span class="toggle-save">Save 20% with annual</span>
+</div>
+
+<!-- Tier cards -->
+<div class="tiers">
+  <!-- STARTER -->
+  <div class="tier">
+    <div class="tier-name">Starter</div>
+    <div class="tier-desc">For small teams just getting started with structured hiring.</div>
+    <div class="tier-price-row">
+      <div class="tier-price"><span class="currency">₹</span>0<span class="period">/ forever</span></div>
+      <div class="tier-price-note">3 USERS · 25 ACTIVE CANDIDATES</div>
+    </div>
+    <a class="tier-cta tier-cta-ghost" href="pariq_signin.html">Get started — free</a>
+    <div class="tier-includes">What's included</div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>All core modules — Today, Pipeline, Candidates</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Ollama AI ranking</strong> (cloud-hosted, shared instance)</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Resume parsing — 50 per month</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Email support · 48hr response</div></div>
+    <div class="tier-feature muted"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div>API integrations</div></div>
+    <div class="tier-feature muted"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div>On-premise deployment</div></div>
+  </div>
+
+  <!-- GROWTH (featured) -->
+  <div class="tier featured">
+    <div class="tier-popular">★ Most popular</div>
+    <div class="tier-name"><em>Growth</em></div>
+    <div class="tier-desc">For talent teams hiring across multiple roles &amp; departments.</div>
+    <div class="tier-price-row">
+      <div class="tier-price"><span class="currency">₹</span>6,999<span class="period">/ month</span></div>
+      <div class="tier-price-note">15 USERS · UNLIMITED CANDIDATES</div>
+    </div>
+    <a class="tier-cta tier-cta-orange" href="pariq_signin.html">Start 14-day free trial</a>
+    <div class="tier-includes">Everything in Starter, plus</div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Unlimited Ollama AI</strong> — ranking, parsing, question generator</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Job-board API: <strong>Naukri, LinkedIn, indeed.com</strong></div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Calendar sync — Google, Outlook</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Hiring manager seats included</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Reports — funnel, source ROI, recruiter perf</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Chat support · 4hr response</div></div>
+  </div>
+
+  <!-- ENTERPRISE -->
+  <div class="tier">
+    <div class="tier-name">Enterprise</div>
+    <div class="tier-desc">For organizations with sovereignty, scale, &amp; compliance needs.</div>
+    <div class="tier-price-row">
+      <div class="tier-price">Custom</div>
+      <div class="tier-price-note">UNLIMITED USERS · ON-PREMISE</div>
+    </div>
+    <a class="tier-cta tier-cta-blue" href="#">Contact sales →</a>
+    <div class="tier-includes">Everything in Growth, plus</div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>On-premise Ollama</strong> — data never leaves your infra</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>SSO — SAML 2.0, OIDC, Okta, Azure AD</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Custom data residency · BYOK encryption</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>DPDP / GDPR / PDPA audit pack support</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Custom integrations &amp; SLA-backed uptime</div></div>
+    <div class="tier-feature"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Dedicated CSM · 1hr response</div></div>
+  </div>
+</div>
+
+<!-- Compare -->
+<section class="compare">
+  <h2 class="compare-h"><em>Detailed</em> comparison</h2>
+  <p class="compare-p">All three plans share the same core platform. Pick by team size, sovereignty needs, and integration depth.</p>
+  <div class="compare-table">
+    <table class="compare-tbl">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="tier-col">Starter</th>
+          <th class="tier-col featured-col">Growth</th>
+          <th class="tier-col">Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row"><td colspan="4">Core platform</td></tr>
+        <tr><td>Users</td><td class="tier-col">3</td><td class="tier-col featured-col">15</td><td class="tier-col">Unlimited</td></tr>
+        <tr><td>Active candidates</td><td class="tier-col">25</td><td class="tier-col featured-col">Unlimited</td><td class="tier-col">Unlimited</td></tr>
+        <tr><td>Job requirements</td><td class="tier-col">3 active</td><td class="tier-col featured-col">Unlimited</td><td class="tier-col">Unlimited</td></tr>
+        <tr><td>Resume storage</td><td class="tier-col">2 GB</td><td class="tier-col featured-col">50 GB</td><td class="tier-col">Custom</td></tr>
+
+        <tr class="cat-row"><td colspan="4">Ollama AI</td></tr>
+        <tr><td>Candidate ranking</td><td class="tier-col"><span class="tick">✓</span></td><td class="tier-col featured-col"><span class="tick">✓</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+        <tr><td>Resume parsing</td><td class="tier-col">50/mo</td><td class="tier-col featured-col">Unlimited</td><td class="tier-col">Unlimited</td></tr>
+        <tr><td>AI interview questions</td><td class="tier-col"><span class="tick">✓</span></td><td class="tier-col featured-col"><span class="tick">✓</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+        <tr><td>On-premise Ollama</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="dash">—</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Integrations</td></tr>
+        <tr><td>Job board APIs (Naukri, LinkedIn)</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="tick">✓</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+        <tr><td>Calendar sync</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="tick">✓</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+        <tr><td>Custom integrations</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="dash">—</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Compliance &amp; security</td></tr>
+        <tr><td>SSO</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col">Google · Microsoft</td><td class="tier-col">SAML 2.0, OIDC, Okta</td></tr>
+        <tr><td>Audit logs</td><td class="tier-col">30 days</td><td class="tier-col featured-col">90 days</td><td class="tier-col">Configurable</td></tr>
+        <tr><td>BYOK encryption</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="dash">—</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+        <tr><td>DPDP audit pack</td><td class="tier-col"><span class="dash">—</span></td><td class="tier-col featured-col"><span class="tick">✓</span></td><td class="tier-col"><span class="tick">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Support</td></tr>
+        <tr><td>Support channel</td><td class="tier-col">Email</td><td class="tier-col featured-col">Chat + email</td><td class="tier-col">Dedicated CSM</td></tr>
+        <tr><td>Response time</td><td class="tier-col">48 hours</td><td class="tier-col featured-col">4 hours</td><td class="tier-col">1 hour · SLA</td></tr>
+        <tr><td>Onboarding</td><td class="tier-col">Self-serve</td><td class="tier-col featured-col">Guided</td><td class="tier-col">White-glove</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2 class="faq-h">Frequently <em>asked</em></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">What does "on-premise Ollama" actually mean?</div>
+      <div class="faq-a">On the Enterprise plan, Ollama runs <strong>on your servers</strong> — typically in your VPC or on-prem hardware. Candidate data never touches our cloud or any third-party AI service. We provide deployment scripts and ongoing maintenance.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I switch plans later?</div>
+      <div class="faq-a">Yes — upgrade or downgrade at any time. Annual plans pro-rate the difference. We won't lock you into multi-year contracts unless you ask for one.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there a setup fee?</div>
+      <div class="faq-a"><strong>No setup fees</strong> on Starter or Growth. Enterprise customers may pay a one-time deployment fee depending on infrastructure complexity, but it's quoted transparently before any commitment.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do recruiter seats work?</div>
+      <div class="faq-a">A seat is an active user account. Hiring managers and reviewers (who only view shortlists) are <strong>included free</strong> on Growth and Enterprise — they don't count against your recruiter seat limit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What about data migration from my old ATS?</div>
+      <div class="faq-a">Growth and Enterprise plans include data migration support. We've built importers for the major ATS platforms (Workday, Greenhouse, Lever, Naukri RMS). Typical migration takes 5–7 business days.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there a free trial for Growth?</div>
+      <div class="faq-a"><strong>Yes — 14 days, no credit card required.</strong> Full access to every feature including Ollama AI. We'll help you import sample data and run your first ranked candidate list within 30 minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pr-cta">
+  <div class="pr-cta-card">
+    <h2 class="pr-cta-h">Still got questions? <em>Let's talk.</em></h2>
+    <p class="pr-cta-p">A 30-minute call with our team to walk through pricing, deployment, and integration questions. No pressure, no slides.</p>
+    <div class="pr-cta-btns">
+      <a class="btn-cta-w" href="pariq_signin.html">Start free trial →</a>
+      <a class="btn-cta-w" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)" href="#">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+<footer class="p-footer">
+  <div class="p-footer-row">© 2026 ParIQ · Transparent pricing · No setup fees · Cancel anytime</div>
+</footer>
+
+</body>
+</html>

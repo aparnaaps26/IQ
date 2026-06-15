@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in to ParIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --b900: #073060; --b800: #0A4D8C; --b700: #1260A8; --b600: #2275C4;
+  --b500: #4A95D8; --b400: #80BAE8; --b300: #B8D8F4; --b200: #D8ECFA;
+  --b100: #EBF5FD; --b50: #F4F9FE;
+  --o500: #F26522; --o400: #FF7B3D; --o300: #FFB08A; --o100: #FFF0E8; --o50: #FFF8F4;
+  --sky: linear-gradient(160deg, #F6FAFF 0%, #F3F8FE 20%, #F8FBFF 50%, #FAFCFF 75%, #F5F9FF 100%);
+  --white: #FFFFFF; --glass: rgba(255,255,255,.8);
+  --ink: #0C1B30; --ink2: #1E3350; --ink3: #3A506B; --muted: #6B84A0; --subtle: #9BB2C8;
+  --line: rgba(10,77,140,.09); --line2: rgba(10,77,140,.15);
+  --green: #16A34A;
+  --r2: 8px; --r3: 12px; --r4: 16px;
+  --s1: 0 1px 3px rgba(10,77,140,.08), 0 1px 2px rgba(10,77,140,.04);
+  --s2: 0 4px 12px rgba(10,77,140,.10), 0 2px 4px rgba(10,77,140,.06);
+  --s3: 0 12px 32px -6px rgba(10,77,140,.18);
+  --s4: 0 24px 60px -12px rgba(10,77,140,.25);
+  --display: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:var(--sans);background:var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+
+/* Top nav minimal */
+.s-nav {
+  padding: 20px 48px; display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255,255,255,.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100;
+}
+.s-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit; }
+.s-logo-text { display: flex; align-items: baseline; font-family: var(--display); font-size: 26px; letter-spacing: -.02em; line-height: 1; }
+.s-logo-par { color: var(--b800); font-weight: 600; }
+.s-logo-iq { color: var(--o500); font-style: italic; font-weight: 500; }
+.s-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: var(--ink3); text-decoration: none;
+  padding: 8px 14px; border-radius: 8px; transition: all .15s;
+}
+.s-back:hover { background: var(--b100); color: var(--b800); }
+
+/* Hero */
+.s-hero { padding: 80px 48px 32px; text-align: center; max-width: 800px; margin: 0 auto; }
+.s-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--b700); background: var(--white); border: 1px solid var(--line2);
+  padding: 6px 14px; border-radius: 100px; letter-spacing: .06em; text-transform: uppercase;
+  margin-bottom: 28px; box-shadow: var(--s1);
+}
+.s-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.92)}}
+.s-h1 {
+  font-family: var(--display); font-size: clamp(40px, 6vw, 60px); font-weight: 500;
+  letter-spacing: -.025em; line-height: 1.0; color: var(--ink); margin-bottom: 18px;
+}
+.s-h1 em { font-style: italic; color: var(--b800); }
+.s-h1 .accent { color: var(--o500); font-style: italic; }
+.s-sub { font-size: 17px; color: var(--ink3); line-height: 1.55; max-width: 540px; margin: 0 auto; }
+
+/* Role tiles */
+.s-roles {
+  max-width: 1140px; margin: 56px auto 80px;
+  padding: 0 48px;
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 20px;
+}
+.role-card {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--r4); padding: 32px 28px;
+  box-shadow: var(--s1); transition: all .25s; cursor: pointer;
+  position: relative; overflow: hidden;
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column;
+}
+.role-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--b400); transition: background .25s;
+}
+.role-card:hover {
+  transform: translateY(-4px); box-shadow: var(--s3);
+  border-color: var(--b300);
+}
+.role-card:hover::before { background: var(--o500); }
+.role-card.recruiter::before { background: var(--b600); }
+.role-card.admin::before { background: var(--b700); }
+.role-card.leader::before { background: var(--o500); }
+.role-card.mgmt::before { background: var(--b900); }
+
+.role-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.role-icon {
+  width: 52px; height: 52px; border-radius: var(--r3);
+  background: var(--b100); border: 1px solid var(--b300);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--b700);
+}
+.role-card.leader .role-icon { background: var(--o100); border-color: var(--o300); color: var(--o500); }
+.role-tag {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 100px;
+  background: var(--b100); color: var(--b700); border: 1px solid var(--b300);
+}
+.role-card.leader .role-tag { background: var(--o100); color: var(--o500); border-color: var(--o300); }
+.role-name {
+  font-family: var(--display); font-size: 28px; font-weight: 500;
+  letter-spacing: -.02em; line-height: 1.1; color: var(--ink);
+  margin-bottom: 8px;
+}
+.role-name em { font-style: italic; color: var(--b800); }
+.role-card.leader .role-name em { color: var(--o500); }
+.role-desc {
+  font-size: 13.5px; color: var(--ink3); line-height: 1.6;
+  margin-bottom: 22px; flex: 1;
+}
+.role-bullets {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 24px; padding: 16px 18px;
+  background: var(--b50); border: 1px solid var(--line);
+  border-radius: var(--r2);
+}
+.role-bullet {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 12.5px; color: var(--ink2); line-height: 1.45;
+}
+.role-bullet svg { color: var(--b600); flex-shrink: 0; margin-top: 2px; }
+.role-cta {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 18px; border-top: 1px solid var(--line);
+}
+.role-cta-text {
+  font-size: 13px; font-weight: 700; color: var(--b800);
+  letter-spacing: -.005em;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: gap .15s;
+}
+.role-card:hover .role-cta-text { gap: 9px; color: var(--o500); }
+.role-cta-help {
+  font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 500;
+}
+
+/* SSO / Footer */
+.s-divider { max-width: 900px; margin: 16px auto 32px; padding: 0 48px; display: flex; align-items: center; gap: 20px; }
+.s-divider::before, .s-divider::after { content:''; flex:1; height:1px; background: var(--line2); }
+.s-divider span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.s-sso { max-width: 540px; margin: 0 auto 56px; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sso-btn {
+  background: var(--white); border: 1.5px solid var(--line2);
+  padding: 14px 18px; border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink2);
+  transition: all .15s; box-shadow: var(--s1);
+  text-decoration: none;
+}
+.sso-btn:hover { border-color: var(--b500); color: var(--b800); transform: translateY(-1px); box-shadow: var(--s2); }
+.s-help { max-width: 720px; margin: 0 auto 60px; padding: 24px 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r3); display: flex; justify-content: space-between; align-items: center; box-shadow: var(--s1); }
+.s-help-text { font-size: 13.5px; color: var(--ink3); }
+.s-help-text strong { color: var(--ink); font-weight: 600; }
+.s-help-link {
+  font-size: 13px; font-weight: 700; color: var(--b800);
+  text-decoration: none; padding: 8px 14px; border-radius: 8px;
+  border: 1px solid var(--b300); background: var(--b50); transition: all .15s;
+}
+.s-help-link:hover { background: var(--b800); color: #fff; border-color: var(--b800); }
+
+.s-footer { text-align: center; padding: 32px 48px; color: var(--muted); font-size: 12px; }
+.s-footer-row { font-family: var(--mono); letter-spacing: .04em; }
+
+/* Responsive */
+@media (max-width: 800px) {
+  .s-nav { padding: 16px 20px; }
+  .s-hero { padding: 48px 20px 24px; }
+  .s-roles { padding: 0 20px; grid-template-columns: 1fr; margin: 36px auto 48px; gap: 14px; }
+  .role-card { padding: 24px 22px; }
+  .s-sso { padding: 0 20px; grid-template-columns: 1fr; }
+  .s-divider { padding: 0 20px; }
+  .s-help { margin: 0 20px 40px; flex-direction: column; gap: 14px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="s-nav">
+  <a class="s-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="11" fill="url(#pg34)"/><path d="M14 12L14 38M14 12L26 12Q34 12 34 20Q34 28 26 28L14 28" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="40" cy="11" r="4.5" fill="#F26522"/><circle cx="40" cy="11" r="7" fill="#F26522" opacity=".25"/><defs><linearGradient id="pg34" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0A4D8C"/><stop offset="1" stop-color="#1260A8"/></linearGradient></defs></svg>
+    <div class="s-logo-text"><span class="s-logo-par">Par</span><span class="s-logo-iq">IQ</span></div>
+  </a>
+  <a class="s-back" href="index.html">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8 3L4 6.5L8 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to home
+  </a>
+</nav>
+
+<!-- Hero -->
+<section class="s-hero">
+  <div class="s-badge"><span class="s-badge-dot"></span>SSO ENABLED · DPDP COMPLIANT</div>
+  <h1 class="s-h1">Sign in to <em>ParIQ</em></h1>
+  <p class="s-sub">Choose your role to access the right tools. Each workspace is configured with the permissions, dashboards, and reports relevant to how you work.</p>
+</section>
+
+<!-- Role tiles -->
+<div class="s-roles">
+
+  <!-- RECRUITER (active - connects to dashboard) -->
+  <a class="role-card recruiter" href="pariq_dashboard.html">
+    <div class="role-top">
+      <div class="role-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="9" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 23c0-4.5 4.3-8 9.5-8s9.5 3.5 9.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="role-tag">● Live</span>
+    </div>
+    <div class="role-name"><em>Recruiter</em></div>
+    <p class="role-desc">Your daily command center. Triage candidates, run interviews, manage offers, and close roles faster with Ollama-powered insights.</p>
+    <div class="role-bullets">
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Today, Pipeline, Candidates, Schedule</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>AI candidate ranking + question generator</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Resume upload &amp; bulk import</div>
+    </div>
+    <div class="role-cta">
+      <span class="role-cta-text">Open recruiter dashboard <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="role-cta-help">priya.r@par.com</span>
+    </div>
+  </a>
+
+  <!-- TALENT LEADER (connects to manager) -->
+  <a class="role-card leader" href="pariq_manager.html">
+    <div class="role-top">
+      <div class="role-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M2 22V4M2 22h22M5 18l5-6 3 3 5-7 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="role-tag">● Live</span>
+    </div>
+    <div class="role-name"><em>Talent Leader</em></div>
+    <p class="role-desc">Create job requirements, assign roles to recruiters, monitor team performance, and approve offers. Reports built for leadership review.</p>
+    <div class="role-bullets">
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Create job requirements &amp; assign recruiters</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Team performance &amp; pipeline reports</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve offers &amp; budget oversight</div>
+    </div>
+    <div class="role-cta">
+      <span class="role-cta-text">Open leader workspace <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="role-cta-help">vikram.k@par.com</span>
+    </div>
+  </a>
+
+  <!-- ADMIN -->
+  <a class="role-card admin" href="pariq_dashboard.html">
+    <div class="role-top">
+      <div class="role-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M13 2v2M13 22v2M2 13h2M22 13h2M5 5l1.5 1.5M19.5 19.5L21 21M5 21l1.5-1.5M19.5 6.5L21 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="role-tag">● Live</span>
+    </div>
+    <div class="role-name"><em>Admin</em></div>
+    <p class="role-desc">Manage user access, configure integrations, run compliance audits, and oversee the entire ParIQ deployment for the organization.</p>
+    <div class="role-bullets">
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>User &amp; role management</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API integrations (Naukri, LinkedIn, ATS)</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>DPDP audit logs &amp; data sovereignty</div>
+    </div>
+    <div class="role-cta">
+      <span class="role-cta-text">Open admin console <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="role-cta-help">admin@par.com</span>
+    </div>
+  </a>
+
+  <!-- MANAGEMENT -->
+  <a class="role-card mgmt" href="pariq_manager.html">
+    <div class="role-top">
+      <div class="role-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="6" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 6V4a2 2 0 012-2h6a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.8"/><path d="M9 14h8M9 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <span class="role-tag">● Live</span>
+    </div>
+    <div class="role-name"><em>Management</em></div>
+    <p class="role-desc">Executive view across all hiring activity. Strategic reports, hiring velocity, cost-per-hire, and board-ready talent analytics in one place.</p>
+    <div class="role-bullets">
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Hiring velocity &amp; team health</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cost-per-hire &amp; budget tracking</div>
+      <div class="role-bullet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Board-ready strategic reports</div>
+    </div>
+    <div class="role-cta">
+      <span class="role-cta-text">Open executive view <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="role-cta-help">ceo@par.com</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- SSO Divider -->
+<div class="s-divider"><span>Or sign in with</span></div>
+
+<div class="s-sso">
+  <a class="sso-btn" href="pariq_dashboard.html">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M17 9.2c0-.6 0-1.2-.1-1.7H9v3.4h4.5c-.2 1-.8 1.9-1.7 2.5v2.1h2.8c1.6-1.5 2.6-3.7 2.6-6.3z" fill="#4285F4"/><path d="M9 17.5c2.3 0 4.3-.8 5.7-2.1l-2.8-2.1c-.8.5-1.8.8-2.9.8-2.2 0-4.1-1.5-4.8-3.5h-3v2.2C2.6 15.4 5.6 17.5 9 17.5z" fill="#34A853"/><path d="M4.2 10.6c-.2-.5-.3-1.1-.3-1.6s.1-1.1.3-1.6V5.2h-3C.6 6.3.3 7.6.3 9s.3 2.7.9 3.8l3-2.2z" fill="#FBBC05"/><path d="M9 3.9c1.2 0 2.4.4 3.3 1.2l2.5-2.5C13.3 1.1 11.3.3 9 .3 5.6.3 2.6 2.4 1.2 5.2l3 2.2C4.9 5.4 6.8 3.9 9 3.9z" fill="#EA4335"/></svg>
+    Google Workspace
+  </a>
+  <a class="sso-btn" href="pariq_dashboard.html">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect width="8" height="8" fill="#F25022"/><rect x="9" width="8" height="8" fill="#7FBA00"/><rect y="9" width="8" height="8" fill="#00A4EF"/><rect x="9" y="9" width="8" height="8" fill="#FFB900"/></svg>
+    Microsoft 365
+  </a>
+</div>
+
+<!-- Help -->
+<div class="s-help">
+  <div class="s-help-text"><strong>First time signing in?</strong> Your admin needs to provision your account. Reach out to your IT team for credentials.</div>
+  <a class="s-help-link" href="#">Contact IT →</a>
+</div>
+
+<footer class="s-footer">
+  <div class="s-footer-row">© 2026 ParIQ · DPDP-compliant · Single sign-on enabled</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager Workspace — ParIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --b900:#073060;--b800:#0A4D8C;--b700:#1260A8;--b600:#2275C4;--b500:#4A95D8;--b400:#80BAE8;--b300:#B8D8F4;--b200:#D8ECFA;--b100:#EBF5FD;--b50:#F4F9FE;
+  --o500:#F26522;--o400:#FF7B3D;--o300:#FFB08A;--o100:#FFF0E8;--o50:#FFF8F4;
+  --sky:linear-gradient(160deg,#F6FAFF 0%,#F3F8FE 20%,#F8FBFF 50%,#FAFCFF 75%,#F5F9FF 100%);
+  --white:#FFFFFF;--ink:#0C1B30;--ink2:#1E3350;--ink3:#3A506B;--muted:#6B84A0;--subtle:#9BB2C8;
+  --green:#16A34A;--grn-bg:#F0FDF4;--grn-bd:#BBF7D0;
+  --red:#E53935;--red-bg:#FEF2F2;--red-bd:#FECACA;
+  --amber:#D97706;--amb-bg:#FFFBEB;--amb-bd:#FDE68A;
+  --line:rgba(10,77,140,.09);--line2:rgba(10,77,140,.15);
+  --r2:8px;--r3:12px;--r4:16px;
+  --s1:0 1px 3px rgba(10,77,140,.08),0 1px 2px rgba(10,77,140,.04);
+  --s2:0 4px 12px rgba(10,77,140,.10);
+  --s3:0 12px 32px -6px rgba(10,77,140,.18);
+  --display:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{font-family:var(--sans);background:var(--sky);background-attachment:fixed;min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+
+/* App nav */
+.app-nav{position:sticky;top:0;z-index:100;padding:0 32px;height:64px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);box-shadow:var(--s1)}
+.app-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.app-logo-text{display:flex;align-items:baseline;font-family:var(--display);font-size:25px;letter-spacing:-.02em;line-height:1}
+.app-logo-par{color:var(--b800);font-weight:600}.app-logo-iq{color:var(--o500);font-style:italic;font-weight:500}
+.app-logo-tag{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 9px;background:var(--b50);border:1px solid var(--line);border-radius:100px;margin-left:6px}
+
+.app-tabs{display:flex;justify-self:center;gap:2px;background:var(--b50);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.app-tab{font-size:13px;font-weight:500;color:var(--ink3);padding:8px 16px;border-radius:8px;cursor:pointer;border:none;background:transparent;transition:all .15s;display:inline-flex;align-items:center;gap:7px}
+.app-tab:hover{color:var(--b800);background:rgba(255,255,255,.6)}
+.app-tab.active{background:var(--white);color:var(--b800);box-shadow:0 1px 3px rgba(10,77,140,.12);font-weight:600}
+.app-tab-pill{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:100px;background:var(--o500);color:#fff;line-height:1;letter-spacing:.04em}
+
+.app-right{display:flex;align-items:center;gap:10px}
+.app-icon{width:34px;height:34px;border-radius:8px;background:var(--white);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--ink3);cursor:pointer;transition:all .15s;position:relative}
+.app-icon:hover{border-color:var(--b500);color:var(--b800)}
+.app-icon-dot{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--o500);border:1.5px solid var(--white)}
+.app-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--b800),var(--b600));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid var(--white);box-shadow:var(--s1);cursor:pointer}
+
+/* Page header */
+.app-main{max-width:1480px;margin:0 auto;padding:28px 32px 60px}
+.pg-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:24px}
+.pg-meta{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.pg-meta .live{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:700}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.18);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.92)}}
+.pg-title{font-family:var(--display);font-size:38px;font-weight:500;color:var(--ink);letter-spacing:-.028em;line-height:1.05;margin-bottom:6px}
+.pg-title em{font-style:italic;color:var(--b800)}
+.pg-sub{font-size:14.5px;color:var(--ink3)}
+.pg-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+
+.btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:all .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--b800);color:#fff;box-shadow:0 2px 6px rgba(10,77,140,.25)}
+.btn-primary:hover{background:var(--b700);transform:translateY(-1px)}
+.btn-orange{background:var(--o500);color:#fff;box-shadow:0 2px 6px rgba(242,101,34,.28)}
+.btn-orange:hover{background:var(--o400);transform:translateY(-1px)}
+.btn-outline{background:var(--white);border-color:var(--line2);color:var(--ink)}
+.btn-outline:hover{border-color:var(--b500);color:var(--b800)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--b800);background:var(--b50)}
+.btn-sm{padding:7px 11px;font-size:12px}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r3);padding:20px;box-shadow:var(--s1);transition:all .2s}
+.kpi-card:hover{box-shadow:var(--s2);transform:translateY(-2px)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.kpi-label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.kpi-icon{width:28px;height:28px;border-radius:7px;background:var(--b100);color:var(--b700);border:1px solid var(--b300);display:flex;align-items:center;justify-content:center}
+.kpi-v{font-family:var(--display);font-size:40px;font-weight:500;color:var(--ink);line-height:1;letter-spacing:-.025em;display:flex;align-items:baseline;gap:5px}
+.kpi-v .unit{font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:600}
+.kpi-d{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-family:var(--mono);font-size:11px;font-weight:700}
+.kpi-d.up{color:var(--green)}.kpi-d.dn{color:var(--red)}.kpi-d.flat{color:var(--muted)}
+
+/* Section header */
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sec-h{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.sec-h em{font-style:italic;color:var(--b800)}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:3px;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+/* Job requirement cards */
+.jr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:32px}
+.jr-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:24px;box-shadow:var(--s1);transition:all .2s;position:relative;overflow:hidden}
+.jr-card:hover{box-shadow:var(--s3);border-color:var(--b300);transform:translateY(-2px)}
+.jr-card.urgent::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--o500))}
+.jr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:14px}
+.jr-h{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.015em;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.jr-h em{font-style:italic;color:var(--b800)}
+.jr-meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 9px;border-radius:5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag-urgent{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.tag-warn{background:var(--amb-bg);color:var(--amber);border:1px solid var(--amb-bd)}
+.tag-good{background:var(--grn-bg);color:var(--green);border:1px solid var(--grn-bd)}
+.tag-info{background:var(--b100);color:var(--b700);border:1px solid var(--b300)}
+.tag-orange{background:var(--o100);color:var(--o500);border:1px solid var(--o300)}
+
+.jr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 16px;background:var(--b50);border:1px solid var(--line);border-radius:var(--r2);margin-bottom:16px}
+.jr-stat-l{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+.jr-stat-v{font-family:var(--display);font-size:20px;color:var(--ink);font-weight:500;letter-spacing:-.015em;line-height:1}
+.jr-stat-v em{font-style:italic;color:var(--b800)}
+
+.jr-recruiter{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);margin-bottom:12px}
+.jr-ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--b800),var(--b600));color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.jr-ava-l{flex:1}
+.jr-ava-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px}
+.jr-ava-role{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em;font-weight:600}
+.jr-ava-action{font-size:11px;font-weight:700;color:var(--b800)}
+.jr-actions{display:flex;gap:8px}
+
+/* Recruiter performance table */
+.rt-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);box-shadow:var(--s1);overflow:hidden;margin-bottom:28px}
+.rt-hdr{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--b50),var(--white))}
+.rt-title{font-family:var(--display);font-size:20px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.rt-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.rt-table{width:100%;border-collapse:collapse;font-size:13px}
+.rt-table th{text-align:left;padding:12px 24px;background:var(--b50);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.rt-table td{padding:14px 24px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rt-table tr:last-child td{border-bottom:none}
+.rt-table tr:hover td{background:var(--b50)}
+.rt-name-cell{display:flex;align-items:center;gap:11px}
+.rt-name{font-family:var(--display);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.2;margin-bottom:1px}
+.rt-role{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em;font-weight:600}
+.rt-bar{width:100px;height:5px;background:var(--b100);border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
+.rt-bar-fill{height:100%;border-radius:3px}
+.rt-num{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink);vertical-align:middle}
+
+/* Two col layout */
+.two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-bottom:28px}
+
+/* Chart card */
+.chart-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:24px;box-shadow:var(--s1)}
+.chart-svg{width:100%;height:240px;margin:18px 0}
+.legend{display:flex;gap:18px;font-size:11.5px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;color:var(--ink2);font-weight:500}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+/* Time-to-fill bars */
+.ttf-card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r4);padding:24px;box-shadow:var(--s1)}
+.ttf-row{display:grid;grid-template-columns:140px 1fr 50px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.ttf-row:last-child{border-bottom:none}
+.ttf-label{font-size:12.5px;color:var(--ink2);font-weight:500}
+.ttf-track{height:24px;background:var(--b50);border-radius:4px;overflow:hidden;position:relative}
+.ttf-fill{height:100%;display:flex;align-items:center;padding-left:10px;color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;border-radius:4px}
+.ttf-val{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink);text-align:right}
+
+@media (max-width:1024px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .jr-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .app-nav{padding:0 20px;gap:16px}.app-tabs{display:none}.app-logo-tag{display:none}
+  .app-main{padding:20px}
+  .kpi-strip{grid-template-columns:1fr 1fr;gap:10px}
+  .rt-table{font-size:12px}.rt-table th,.rt-table td{padding:10px 16px}
+  .pg-actions{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- App Nav -->
+<nav class="app-nav">
+  <a class="app-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="11" fill="url(#pg34)"/><path d="M14 12L14 38M14 12L26 12Q34 12 34 20Q34 28 26 28L14 28" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="40" cy="11" r="4.5" fill="#F26522"/><circle cx="40" cy="11" r="7" fill="#F26522" opacity=".25"/><defs><linearGradient id="pg34" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#0A4D8C"/><stop offset="1" stop-color="#1260A8"/></linearGradient></defs></svg>
+    <div class="app-logo-text"><span class="app-logo-par">Par</span><span class="app-logo-iq">IQ</span></div>
+    <span class="app-logo-tag">Manager</span>
+  </a>
+  <div class="app-tabs">
+    <button class="app-tab active">Overview</button>
+    <button class="app-tab">Requirements <span class="app-tab-pill">6</span></button>
+    <button class="app-tab">Team</button>
+    <button class="app-tab">Reports</button>
+    <button class="app-tab">Approvals <span class="app-tab-pill">2</span></button>
+  </div>
+  <div class="app-right">
+    <div class="app-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="app-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2c-2.2 0-4 1.8-4 4v2L3 10h10L12 8V6c0-2.2-1.8-4-4-4zM6.5 12a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="app-icon-dot"></span></div>
+    <div class="app-ava">VK</div>
+  </div>
+</nav>
+
+<div class="app-main">
+
+  <!-- Page header -->
+  <div class="pg-hdr">
+    <div>
+      <div class="pg-meta">
+        <span>VP Product · Bangalore</span>
+        <span class="live"><span class="live-dot"></span>6 open roles</span>
+        <span>This quarter</span>
+      </div>
+      <h1 class="pg-title">Welcome back, <em>Vikram</em>.</h1>
+      <div class="pg-sub">2 offers need your sign-off. 1 role is tracking behind SLA. Your team closed 4 hires this month — best quarter yet.</div>
+    </div>
+    <div class="pg-actions">
+      <a class="btn btn-outline btn-sm" href="#"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Quick add</a>
+      <a class="btn btn-outline btn-sm" href="#">📊 Export reports</a>
+      <a class="btn btn-orange" href="#"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>New requirement</a>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Open roles</span>
+        <div class="kpi-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="2" y="4" width="11" height="9" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M5 4V2.5A1 1 0 016 1.5h3A1 1 0 0110 2.5V4" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </div>
+      <div class="kpi-v">6</div>
+      <div class="kpi-d up">▲ 2 new this week</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Avg time-to-fill</span>
+        <div class="kpi-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 4.5V7.5l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="kpi-v">22<span class="unit">days</span></div>
+      <div class="kpi-d up">▼ 4.5 days faster</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Hires this quarter</span>
+        <div class="kpi-icon" style="background:var(--grn-bg);border-color:var(--grn-bd);color:var(--green)"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="kpi-v">4</div>
+      <div class="kpi-d up">▲ Best quarter yet</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-label">Cost per hire</span>
+        <div class="kpi-icon" style="background:var(--o100);border-color:var(--o300);color:var(--o500)"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5v12M11 4H6a2 2 0 100 4h3a2 2 0 110 4H3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="kpi-v"><span style="font-family:var(--sans);font-size:24px;color:var(--muted);font-weight:600">₹</span>1.4<span class="unit">L</span></div>
+      <div class="kpi-d up">▼ 18% vs Q3</div>
+    </div>
+  </div>
+
+  <!-- Your requirements (active) -->
+  <div class="sec-hdr">
+    <div>
+      <div class="sec-h">Your active <em>requirements</em></div>
+      <div class="sec-sub">6 OPEN · 2 ASSIGNED TO RECRUITERS · 1 AT-RISK</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-ghost btn-sm" href="#">Filter ▾</a>
+      <a class="btn btn-outline btn-sm" href="#">View all</a>
+    </div>
+  </div>
+
+  <div class="jr-grid">
+    <!-- AT-RISK -->
+    <div class="jr-card urgent">
+      <div class="jr-top">
+        <div>
+          <div class="jr-h">Senior <em>Product Designer</em></div>
+          <div class="jr-meta">BLR · Hybrid · ₹24–32 LPA · OPENED 23 DAYS AGO</div>
+        </div>
+        <span class="tag tag-urgent"><span class="tag-dot"></span>At risk · SLA</span>
+      </div>
+      <div class="jr-stats">
+        <div><div class="jr-stat-l">Applicants</div><div class="jr-stat-v">87</div></div>
+        <div><div class="jr-stat-l">Shortlist</div><div class="jr-stat-v">12</div></div>
+        <div><div class="jr-stat-l">SLA days left</div><div class="jr-stat-v" style="color:var(--red)">12</div></div>
+      </div>
+      <div class="jr-recruiter">
+        <div class="jr-ava">PR</div>
+        <div class="jr-ava-l">
+          <div class="jr-ava-name">Priya Rangan</div>
+          <div class="jr-ava-role">Senior Recruiter · Design</div>
+        </div>
+        <span class="jr-ava-action">Assigned</span>
+      </div>
+      <div class="jr-actions">
+        <a class="btn btn-outline btn-sm" href="#">View pipeline →</a>
+        <a class="btn btn-primary btn-sm" href="#">Reassign</a>
+      </div>
+    </div>
+
+    <!-- ON TRACK -->
+    <div class="jr-card">
+      <div class="jr-top">
+        <div>
+          <div class="jr-h">Sales Director, <em>ASEAN</em></div>
+          <div class="jr-meta">SGP · Hybrid · SGD 240–320k · OPENED 14 DAYS AGO</div>
+        </div>
+        <span class="tag tag-good"><span class="tag-dot"></span>On track</span>
+      </div>
+      <div class="jr-stats">
+        <div><div class="jr-stat-l">Applicants</div><div class="jr-stat-v">51</div></div>
+        <div><div class="jr-stat-l">In offer</div><div class="jr-stat-v" style="color:var(--green)">1</div></div>
+        <div><div class="jr-stat-l">SLA days left</div><div class="jr-stat-v">19</div></div>
+      </div>
+      <div class="jr-recruiter">
+        <div class="jr-ava">AS</div>
+        <div class="jr-ava-l">
+          <div class="jr-ava-name">Anjali Shetty</div>
+          <div class="jr-ava-role">Senior Recruiter · Sales</div>
+        </div>
+        <span class="jr-ava-action">Assigned</span>
+      </div>
+      <div class="jr-actions">
+        <a class="btn btn-outline btn-sm" href="#">View pipeline →</a>
+        <a class="btn btn-orange btn-sm" href="#">Approve offer</a>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="jr-card">
+      <div class="jr-top">
+        <div>
+          <div class="jr-h">Backend <em>Engineer (Go)</em></div>
+          <div class="jr-meta">PUN · Remote · ₹32–48 LPA · OPENED 18 DAYS AGO</div>
+        </div>
+        <span class="tag tag-warn"><span class="tag-dot"></span>Monitoring</span>
+      </div>
+      <div class="jr-stats">
+        <div><div class="jr-stat-l">Applicants</div><div class="jr-stat-v">142</div></div>
+        <div><div class="jr-stat-l">Shortlist</div><div class="jr-stat-v">31</div></div>
+        <div><div class="jr-stat-l">SLA days left</div><div class="jr-stat-v">28</div></div>
+      </div>
+      <div class="jr-recruiter">
+        <div class="jr-ava">RP</div>
+        <div class="jr-ava-l">
+          <div class="jr-ava-name">Rohit Patel</div>
+          <div class="jr-ava-role">Tech Recruiter · Engineering</div>
+        </div>
+        <span class="jr-ava-action">Assigned</span>
+      </div>
+      <div class="jr-actions">
+        <a class="btn btn-outline btn-sm" href="#">View pipeline →</a>
+        <a class="btn btn-primary btn-sm" href="#">Reassign</a>
+      </div>
+    </div>
+
+    <!-- UNASSIGNED -->
+    <div class="jr-card">
+      <div class="jr-top">
+        <div>
+          <div class="jr-h">Growth Marketing <em>Lead</em></div>
+          <div class="jr-meta">DXB · On-site · AED 380–520k · DRAFT</div>
+        </div>
+        <span class="tag tag-info"><span class="tag-dot"></span>Unassigned</span>
+      </div>
+      <div class="jr-stats">
+        <div><div class="jr-stat-l">Applicants</div><div class="jr-stat-v">—</div></div>
+        <div><div class="jr-stat-l">Status</div><div class="jr-stat-v" style="font-size:13px;font-family:var(--sans);font-weight:600">JD Draft</div></div>
+        <div><div class="jr-stat-l">Created</div><div class="jr-stat-v" style="font-size:13px;font-family:var(--sans);font-weight:600">Today</div></div>
+      </div>
+      <div class="jr-recruiter">
+        <div class="jr-ava" style="background:var(--b50);color:var(--muted);border:1.5px dashed var(--line2)">?</div>
+        <div class="jr-ava-l">
+          <div class="jr-ava-name" style="color:var(--muted)">Not yet assigned</div>
+          <div class="jr-ava-role">Select a recruiter to handle this role</div>
+        </div>
+        <a href="#" class="jr-ava-action">Assign →</a>
+      </div>
+      <div class="jr-actions">
+        <a class="btn btn-outline btn-sm" href="#">Edit JD</a>
+        <a class="btn btn-orange btn-sm" href="#">Assign recruiter →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team performance -->
+  <div class="rt-card">
+    <div class="rt-hdr">
+      <div>
+        <div class="rt-title">Recruiter <em style="font-style:italic;color:var(--b800)">performance</em></div>
+        <div class="rt-meta" style="margin-top:3px">YOUR TEAM · LAST 30 DAYS</div>
+      </div>
+      <a class="btn btn-outline btn-sm" href="#">View full report →</a>
+    </div>
+    <table class="rt-table">
+      <thead>
+        <tr>
+          <th>Recruiter</th>
+          <th>Open roles</th>
+          <th>Avg fill time</th>
+          <th>Offer accept rate</th>
+          <th>Hires (30d)</th>
+          <th>Performance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="rt-name-cell">
+              <div class="jr-ava">AS</div>
+              <div><div class="rt-name">Anjali Shetty</div><div class="rt-role">SENIOR · SALES</div></div>
+            </div>
+          </td>
+          <td><span class="rt-num">3</span></td>
+          <td><span class="rt-num" style="color:var(--green)">18d</span></td>
+          <td><span class="rt-num">92%</span></td>
+          <td><span class="rt-num">2</span></td>
+          <td><span class="rt-bar"><span class="rt-bar-fill" style="width:94%;background:var(--green)"></span></span><span class="rt-num">94</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rt-name-cell">
+              <div class="jr-ava">PR</div>
+              <div><div class="rt-name">Priya Rangan</div><div class="rt-role">SENIOR · DESIGN</div></div>
+            </div>
+          </td>
+          <td><span class="rt-num">2</span></td>
+          <td><span class="rt-num">26d</span></td>
+          <td><span class="rt-num">88%</span></td>
+          <td><span class="rt-num">1</span></td>
+          <td><span class="rt-bar"><span class="rt-bar-fill" style="width:78%;background:var(--b600)"></span></span><span class="rt-num">78</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rt-name-cell">
+              <div class="jr-ava">RP</div>
+              <div><div class="rt-name">Rohit Patel</div><div class="rt-role">TECH · ENGINEERING</div></div>
+            </div>
+          </td>
+          <td><span class="rt-num">2</span></td>
+          <td><span class="rt-num">24d</span></td>
+          <td><span class="rt-num">85%</span></td>
+          <td><span class="rt-num">1</span></td>
+          <td><span class="rt-bar"><span class="rt-bar-fill" style="width:82%;background:var(--b600)"></span></span><span class="rt-num">82</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="rt-name-cell">
+              <div class="jr-ava">MS</div>
+              <div><div class="rt-name">Meena Sharma</div><div class="rt-role">RECRUITER · OPS</div></div>
+            </div>
+          </td>
+          <td><span class="rt-num">1</span></td>
+          <td><span class="rt-num">31d</span></td>
+          <td><span class="rt-num" style="color:var(--amber)">75%</span></td>
+          <td><span class="rt-num">0</span></td>
+          <td><span class="rt-bar"><span class="rt-bar-fill" style="width:62%;background:var(--amber)"></span></span><span class="rt-num">62</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Reports row -->
+  <div class="two-col">
+    <div class="chart-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px">
+        <div>
+          <div class="sec-h" style="font-size:20px">Hiring funnel · <em>last 90 days</em></div>
+          <div class="sec-sub" style="margin-top:3px">312 → 6 OFFERED</div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#">Export →</a>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid -->
+        <line x1="60" y1="20" x2="60" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="60" y1="180" x2="520" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+        <!-- Funnel bars -->
+        <g font-family="JetBrains Mono" font-size="10" fill="#6B84A0" font-weight="600">
+          <text x="50" y="184" text-anchor="end">0</text>
+          <text x="50" y="142" text-anchor="end">100</text>
+          <text x="50" y="102" text-anchor="end">200</text>
+          <text x="50" y="62" text-anchor="end">300</text>
+        </g>
+        <!-- Bars -->
+        <g>
+          <rect x="80" y="55" width="60" height="125" rx="3" fill="#0A4D8C"/>
+          <text x="110" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#3A506B" font-weight="600">Applied</text>
+          <text x="110" y="50" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#0A4D8C" font-weight="500">312</text>
+        </g>
+        <g>
+          <rect x="160" y="80" width="60" height="100" rx="3" fill="#1260A8"/>
+          <text x="190" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#3A506B" font-weight="600">Screened</text>
+          <text x="190" y="75" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#1260A8" font-weight="500">281</text>
+        </g>
+        <g>
+          <rect x="240" y="142" width="60" height="38" rx="3" fill="#2275C4"/>
+          <text x="270" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#3A506B" font-weight="600">Shortlist</text>
+          <text x="270" y="137" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#2275C4" font-weight="500">94</text>
+        </g>
+        <g>
+          <rect x="320" y="162" width="60" height="18" rx="3" fill="#4A95D8"/>
+          <text x="350" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#3A506B" font-weight="600">Interview</text>
+          <text x="350" y="157" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#4A95D8" font-weight="500">44</text>
+        </g>
+        <g>
+          <rect x="400" y="174" width="60" height="6" rx="3" fill="#F26522"/>
+          <text x="430" y="200" text-anchor="middle" font-family="Inter" font-size="11" fill="#3A506B" font-weight="600">Offered</text>
+          <text x="430" y="169" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#F26522" font-weight="500">6</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#0A4D8C"></span>Top of funnel</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2275C4"></span>Middle (ranked + reviewed)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#F26522"></span>Closing (offer + accept)</span>
+      </div>
+    </div>
+
+    <div class="ttf-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px">
+        <div>
+          <div class="sec-h" style="font-size:20px">Time to fill · <em>by role</em></div>
+          <div class="sec-sub" style="margin-top:3px">DAYS · LAST 90 DAYS</div>
+        </div>
+      </div>
+      <div class="ttf-row">
+        <div class="ttf-label">Sales · ASEAN</div>
+        <div class="ttf-track"><div class="ttf-fill" style="width:50%;background:var(--green)">18d</div></div>
+        <div class="ttf-val">-4d</div>
+      </div>
+      <div class="ttf-row">
+        <div class="ttf-label">Backend Eng</div>
+        <div class="ttf-track"><div class="ttf-fill" style="width:64%;background:var(--b600)">24d</div></div>
+        <div class="ttf-val">+1d</div>
+      </div>
+      <div class="ttf-row">
+        <div class="ttf-label">Product Designer</div>
+        <div class="ttf-track"><div class="ttf-fill" style="width:78%;background:var(--amber)">28d</div></div>
+        <div class="ttf-val">+3d</div>
+      </div>
+      <div class="ttf-row">
+        <div class="ttf-label">Growth Mkting</div>
+        <div class="ttf-track"><div class="ttf-fill" style="width:92%;background:var(--red)">35d</div></div>
+        <div class="ttf-val">+8d</div>
+      </div>
+      <div class="ttf-row">
+        <div class="ttf-label">Customer Success</div>
+        <div class="ttf-track"><div class="ttf-fill" style="width:46%;background:var(--green)">16d</div></div>
+        <div class="ttf-val">-6d</div>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.5">
+        <strong style="color:var(--ink);font-weight:600">Insight:</strong> Growth Marketing roles are trending slow — consider broader sourcing or split the role.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
